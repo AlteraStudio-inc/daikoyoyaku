@@ -56,18 +56,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // LocalStorageからデータを取得
+    // LocalStorageからデータを取得しつつデモ用データもマージする
     function loadHistory() {
         try {
             const histStr = localStorage.getItem('daiko_booking_history');
-            if (histStr) {
-                state.history = JSON.parse(histStr);
-            } else {
-                state.history = [];
-            }
+            const realHistory = histStr ? JSON.parse(histStr) : [];
+            const dummyHistory = generateDummyData();
+            // 実際の予約とモック用テストデータを結合
+            state.history = [...realHistory, ...dummyHistory];
         } catch (e) {
             console.error('Failed to parse history', e);
-            state.history = [];
+            state.history = generateDummyData();
         }
     }
 
@@ -230,5 +229,60 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#039;');
+    }
+
+    // デモ・テスト用のダミーデータ生成ロジック
+    // カレンダーの見た目を埋めるために、現在の月とその前後1ヶ月分の架空の予約を生成します
+    function generateDummyData() {
+        const names = ["テスト 太郎", "デモ 花子", "予約 一郎", "サンプル 裕子", "代行 健太"];
+        const places = ["東京駅", "新宿駅", "渋谷駅", "池袋駅", "品川駅", "六本木駅", "銀座駅", "上野駅"];
+        const dummy = [];
+
+        const today = new Date();
+        const currentYear = today.getFullYear();
+        const currentMonth = today.getMonth();
+
+        // 前月、今月、来月の3ヶ月分生成
+        for (let mOffset = -1; mOffset <= 1; mOffset++) {
+            const year = currentYear;
+            // JavaScriptのDateは月が12を超えたりマイナスになったりしても自動で年またぎを補正します
+            const month = currentMonth + mOffset;
+
+            // その月の日数
+            const numDays = new Date(year, month + 1, 0).getDate();
+
+            for (let d = 1; d <= numDays; d++) {
+                // ランダムだと月切り替え等でデータが変動して不自然になるので、日付ベースで予約数を固定化（1件〜5件）
+                const numBookings = ((d * 7 + month * 3) % 5) + 1;
+
+                for (let i = 0; i < numBookings; i++) {
+                    const dateObj = new Date(year, month, d);
+                    const dateStr = getIsoDateString(dateObj);
+
+                    // 時間
+                    const hour = 18 + ((d + i) % 6); // 18:00 ~ 23:00
+                    const min = i % 2 === 0 ? "00" : "30";
+                    const timeStr = `${hour}:${min}`;
+
+                    const name = names[(d + i) % names.length];
+                    const pickup = places[(d * 2 + i) % places.length];
+                    const dropoff = places[(d * 3 + i + 1) % places.length];
+
+                    dummy.push({
+                        id: `dummy-${dateStr}-${i}`,
+                        createdAt: `${dateStr}T10:00:00.000Z`,
+                        pickup: { text: pickup },
+                        dropoff: { text: dropoff },
+                        pickupTime: { time: timeStr },
+                        customer: {
+                            name: `${name} (※テスト)`,
+                            phone: `090-${Math.floor(1000 + ((d + i) * 123) % 9000)}-${Math.floor(1000 + ((d * i) * 456) % 9000)}`
+                        },
+                        status: 'booked'
+                    });
+                }
+            }
+        }
+        return dummy;
     }
 });
