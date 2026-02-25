@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>代行運転 管理ダッシュボード</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <header class="admin-header">
+        <div class="logo-container">
+            <div class="logo-icon">📊</div>
+            <h1>管理ダッシュボード</h1>
+        </div>
+        <div class="header-right">
+            <span class="date-display" id="current-date-display">202X年X月X日</span>
+            <a href="index.html" class="btn-outline">予約画面へ戻る</a>
+        </div>
+    </header>
+
+    <main class="admin-container">
+
+        <!-- 上部：サマリーパネル -->
+        <section class="summary-section">
+            <div class="stat-card">
+                <div class="stat-icon">🚗</div>
+                <div class="stat-info">
+                    <h3 class="stat-label">現在稼働中の車</h3>
+                    <p class="stat-value"><span id="active-cars">--</span><span class="stat-unit">台</span></p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <h3 class="stat-label">本日の総予約数</h3>
+                    <p class="stat-value"><span id="today-bookings">--</span><span class="stat-unit">件</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 下部：メイン2カラムレイアウト -->
+        <div class="dashboard-layout">
+
+            <!-- サイド：カレンダー -->
+            <aside class="sidebar">
+                <div class="panel calendar-panel">
+                    <div class="panel-header">
+                        <h2>カレンダー予約照会</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="calendar-controls">
+                            <button id="btn-prev-month" class="btn-icon">◀</button>
+                            <h3 id="calendar-month-year">202X年X月</h3>
+                            <button id="btn-next-month" class="btn-icon">▶</button>
+                        </div>
+                        <table class="calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>日</th>
+                                    <th>月</th>
+                                    <th>火</th>
+                                    <th>水</th>
+                                    <th>木</th>
+                                    <th>金</th>
+                                    <th>土</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calendar-body">
+                                <!-- JSで動的に生成 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- メイン：予約一覧テーブル -->
+            <section class="main-content">
+                <div class="panel list-panel">
+                    <div class="panel-header flex-between">
+                        <h2>予約一覧 <span id="selected-date-title" class="title-date"></span></h2>
+                        <button id="btn-refresh" class="btn-secondary btn-sm">↻ 更新</button>
+                    </div>
+                    <div class="panel-body no-padding">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th width="80">時間</th>
+                                        <th width="120">お名前</th>
+                                        <th width="120">電話番号</th>
+                                        <th>配車場所 (出発地)</th>
+                                        <th>目的地</th>
+                                        <th width="80">状態</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="booking-list-body">
+                                    <!-- JSで動的に生成 -->
+                                    <tr>
+                                        <td colspan="6" class="empty-state">データがありません</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="admin.js"></script>
+</body>
+
+</html>

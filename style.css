@@ -1,0 +1,625 @@
+:root {
+    /* Colors */
+    --color-primary: #2e7d32;
+    /* メインの緑 */
+    --color-primary-hover: #1b5e20;
+    /* ホバー時の濃い緑 */
+    --color-secondary: #ffffff;
+    /* 白 */
+    --color-background: #f1f8e9;
+    /* 全体背景の薄い緑 */
+    --color-text-main: #212121;
+    /* メインの黒文字 */
+    --color-text-muted: #757575;
+    /* 説明用のグレー文字 */
+    --color-border: #c8e6c9;
+    /* 境界線用の薄い緑 */
+    --color-error: #d32f2f;
+    /* エラー赤 */
+    --color-error-bg: #ffebee;
+    /* エラー時の背景赤 */
+    --color-success: #388e3c;
+    /* 成功緑 */
+    --color-success-bg: #e8f5e9;
+    /* 成功時の背景緑 */
+
+    /* Sizing & Spacing */
+    --border-radius: 12px;
+    --border-radius-button: 8px;
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Shadows */
+    --shadow-card: 0 4px 12px rgba(46, 125, 50, 0.08);
+    --shadow-button: 0 2px 4px rgba(46, 125, 50, 0.15);
+}
+
+/* Reset & Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Noto Sans JP', 'Inter', sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+header {
+    background-color: var(--color-secondary);
+    padding: var(--spacing-md) var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+}
+
+h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-button);
+    transition: background-color 0.2s ease;
+}
+
+.btn-icon:hover {
+    background-color: var(--color-border);
+}
+
+/* Layout Container */
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+    min-height: calc(100vh - 64px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Progress Steps */
+#progress-container {
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.progress-steps {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.step-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-border);
+    transition: background-color 0.3s ease;
+}
+
+.step-dot.active {
+    background-color: var(--color-primary);
+    transform: scale(1.2);
+}
+
+.progress-text {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+/* Cards (Step Panels) */
+.step-panel {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.step-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    background-color: var(--color-secondary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-card);
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+}
+
+.section-desc {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-xl);
+    font-size: 0.95rem;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.95rem;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: var(--spacing-sm);
+    font-weight: 700;
+}
+
+.badge.required {
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
+    border: 1px solid rgba(211, 47, 47, 0.2);
+}
+
+.form-control {
+    width: 100%;
+    padding: 14px var(--spacing-md);
+    font-size: 1rem;
+    border: 2px solid var(--color-border);
+    border-radius: var(--border-radius-button);
+    transition: all 0.2s ease;
+    background-color: #fafafa;
+    color: var(--color-text-main);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+}
+
+.form-control::placeholder {
+    color: #bdbdbd;
+}
+
+.form-control.error-input {
+    border-color: var(--color-error);
+    background-color: var(--color-error-bg);
+}
+
+.error-message {
+    color: var(--color-error);
+    font-size: 0.85rem;
+    margin-top: var(--spacing-xs);
+    font-weight: 500;
+}
+
+.error-message.hidden {
+    display: none;
+}
+
+/* Select Wrapper */
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: "▼";
+    font-size: 0.8rem;
+    color: var(--color-primary);
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    padding-right: 40px;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+.button-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px var(--spacing-lg);
+    border-radius: var(--border-radius-button);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    flex: 1;
+}
+
+/* Primary Button: 緑塗りつぶし */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-secondary);
+    border: none;
+    box-shadow: var(--shadow-button);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(46, 125, 50, 0.25);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Secondary Button: 白背景＋緑枠 */
+.btn-secondary {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-background);
+}
+
+.btn-large {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.1rem;
+}
+
+/* Map specific */
+.map-wrapper {
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    border-radius: var(--border-radius-button);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}
+
+.map-container {
+    width: 100%;
+    height: 250px;
+    background-color: #e0e0e0;
+    z-index: 1;
+    /* Leafletのオーバーレイより下にする */
+}
+
+/* Autocomplete Suggestions */
+.autocomplete-container {
+    position: relative;
+    width: 100%;
+}
+
+.suggestions-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: var(--color-secondary);
+    border: 1px solid var(--color-border);
+    border-top: none;
+    border-radius: 0 0 var(--border-radius-button) var(--border-radius-button);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.suggestions-list.hidden {
+    display: none;
+}
+
+.suggestions-list li {
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background-color 0.2s;
+}
+
+.suggestions-list li:last-child {
+    border-bottom: none;
+}
+
+.suggestions-list li:hover {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+}
+
+.suggestion-main {
+    font-weight: 500;
+    display: block;
+}
+
+.suggestion-sub {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    display: block;
+    margin-top: 2px;
+}
+
+/* Step 0 Specific Layout */
+.welcome-title {
+    margin-bottom: var(--spacing-xs);
+}
+
+.welcome-desc {
+    text-align: center;
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-lg);
+}
+
+.step-list {
+    list-style: none;
+    margin-bottom: var(--spacing-xl);
+    background-color: var(--color-background);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-button);
+}
+
+.step-list li {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px dashed var(--color-border);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.step-list li:last-child {
+    border-bottom: none;
+}
+
+.step-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    background-color: var(--color-primary);
+    color: white;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.note {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-md);
+    text-align: center;
+}
+
+/* Step 4 Success Card */
+.success-card {
+    text-align: center;
+}
+
+.success-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 64px;
+    height: 64px;
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+    border-radius: 50%;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: var(--spacing-md);
+}
+
+.success-title {
+    color: var(--color-success) !important;
+}
+
+.highlight-time {
+    background-color: var(--color-success-bg);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-button);
+    margin: var(--spacing-lg) 0;
+    color: var(--color-success);
+    font-weight: 500;
+    border: 1px solid #c8e6c9;
+}
+
+.time-big {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: var(--spacing-xs) 0;
+}
+
+.summary-box {
+    background-color: #fafafa;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-button);
+    padding: var(--spacing-md);
+    text-align: left;
+    margin-bottom: var(--spacing-lg);
+}
+
+.summary-item {
+    display: flex;
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid #eeeeee;
+}
+
+.summary-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.summary-label {
+    width: 80px;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+.summary-value {
+    font-weight: 500;
+    flex-grow: 1;
+    word-break: break-word;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-md);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+.modal-content {
+    position: relative;
+    z-index: 1001;
+    width: 100%;
+    max-width: 400px;
+    animation: scaleIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Leaflet Overrides */
+.leaflet-container {
+    font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: var(--border-radius-button);
+}
+
+/* Utilities */
+.hidden {
+    display: none !important;
+}
+
+/* Routing Machine Hide Panel */
+.leaflet-routing-container,
+.leaflet-routing-error {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: var(--spacing-md) var(--spacing-sm);
+    }
+
+    .card {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .button-group {
+        flex-direction: column-reverse;
+        /* スマホでは戻るを下にする */
+        gap: var(--spacing-sm);
+    }
+
+    .summary-item {
+        flex-direction: column;
+    }
+
+    .summary-label {
+        margin-bottom: 4px;
+    }
+}
